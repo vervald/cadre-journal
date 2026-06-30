@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>CADRE — independent cinema journal</title>
+  <link>https://cadre-journal.example/</link>
+  <description>An independent journal on auteur and festival cinema.</description>
+  <language>en</language>
+  <!-- ITEMS:START -->
+  <item>
+    <title>Why festivals still matter in the streaming age</title>
+    <link>https://cadre-journal.example/articles/why-festivals-matter.html</link>
+    <pubDate>Sun, 28 Jun 2026 09:00:00 +0000</pubDate>
+    <description>Why festival gatekeeping still decides the fate of auteur cinema.</description>
+  </item>
+  <item>
+    <title>Cannes 2026: what's left after the credits</title>
+    <link>https://cadre-journal.example/articles/cannes-2026-recap.html</link>
+    <pubDate>Mon, 22 Jun 2026 09:00:00 +0000</pubDate>
+    <description>Where auteur cinema is heading after the festival.</description>
+  </item>
+  <item>
+    <title>The language of the long take</title>
+    <link>https://cadre-journal.example/articles/long-take-language.html</link>
+    <pubDate>Mon, 15 Jun 2026 09:00:00 +0000</pubDate>
+    <description>When the long take is a thought, and when it's a pose.</description>
+  </item>
+  <!-- ITEMS:END -->
+</channel>
+</rss>
