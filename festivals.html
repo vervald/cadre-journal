@@ -6,6 +6,9 @@
 <title>Festival coverage — CADRE</title>
 <meta name="description" content="CADRE specialises in covering festival cinema: Cannes, Venice, Berlin, Locarno, San Sebastián.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -25,12 +28,21 @@
   </div>
 </header>
 
-<main class="wrap about">
-  <div class="kicker" style="margin-bottom:18px">Festival circuit</div>
-  <h1>Festival cinema is our core beat</h1>
-  <p>CADRE specialises in covering world festival cinema. We follow the major events and their sidebars, read the selection, and write dispatches and closing essays. This is the heart of our editorial line.</p>
+<main class="wrap feed">
+  <section class="lead">
+    <div class="lead__text">
+      <div class="eyebrow">Section · Festival circuit</div>
+      <h2>Festival cinema is our core beat</h2>
+      <p>CADRE specialises in covering world festival cinema. We follow the major events and their sidebars, read the selection, and write dispatches and closing essays. This is the heart of our editorial line.</p>
+    </div>
+    <div class="lead__cover cover cover--festival">
+      <span class="strip top"></span><span class="strip bot"></span>
+      <span class="cover__cat">Festivals</span><span class="cover__mark">C</span>
+    </div>
+  </section>
 
-  <div class="masthead">
+  <div class="section-head"><h3>The circuit we follow</h3></div>
+  <dl class="masthead">
     <dt>Cannes (Festival de Cannes)</dt>
     <dd>Primary focus. Coverage of the selection, the competition, Un Certain Regard and the parallel sections.</dd>
     <dt>Venice (La Biennale)</dt>
@@ -39,16 +51,76 @@
     <dd>The major run-up for European auteur cinema ahead of Cannes.</dd>
     <dt>Locarno · San Sebastián · Toronto</dt>
     <dd>The wider circuit, world and independent cinema.</dd>
+  </dl>
+
+  <div class="section-head"><h3>Related coverage</h3><a class="more" href="archive.html">Full archive →</a></div>
+  <div class="grid">
+    <article class="card">
+      <a class="card__cover cover cover--festival" href="articles/why-festivals-matter.html" aria-label="Read">
+        <span class="strip top"></span><span class="strip bot"></span>
+        <span class="cover__cat">Festival circuit</span><span class="cover__mark">C</span>
+      </a>
+      <div class="card__body">
+        <div class="meta">Essay · 28 June 2026</div>
+        <h2><a href="articles/why-festivals-matter.html">Why festivals still matter in the streaming age</a></h2>
+        <p>Why festival gatekeeping still decides the fate of auteur cinema.</p>
+      </div>
+    </article>
+    <article class="card">
+      <a class="card__cover cover cover--world" href="articles/cannes-2026-recap.html" aria-label="Read">
+        <span class="strip top"></span><span class="strip bot"></span>
+        <span class="cover__cat">World cinema</span><span class="cover__mark">C</span>
+      </a>
+      <div class="card__body">
+        <div class="meta">Review · 22 June 2026</div>
+        <h2><a href="articles/cannes-2026-recap.html">Cannes 2026: what's left after the credits</a></h2>
+        <p>Where auteur cinema is heading after the festival.</p>
+      </div>
+    </article>
+    <article class="card">
+      <a class="card__cover cover cover--festival" href="articles/how-to-read-festival-program.html" aria-label="Read">
+        <span class="strip top"></span><span class="strip bot"></span>
+        <span class="cover__cat">Guide</span><span class="cover__mark">C</span>
+      </a>
+      <div class="card__body">
+        <div class="meta">Guide · 8 June 2026</div>
+        <h2><a href="articles/how-to-read-festival-program.html">How to read a festival program</a></h2>
+        <p>Competition, sidebars and the rest — a map of a major festival.</p>
+      </div>
+    </article>
   </div>
-
-  <h2>Related coverage</h2>
-  <article class="post-card"><div class="meta">Festival circuit</div><h2><a href="articles/why-festivals-matter.html">Why festivals still matter in the streaming age</a></h2></article>
-  <article class="post-card"><div class="meta">World cinema</div><h2><a href="articles/cannes-2026-recap.html">Cannes 2026: what's left after the credits</a></h2></article>
-  <article class="post-card"><div class="meta">Guide</div><h2><a href="articles/how-to-read-festival-program.html">How to read a festival program</a></h2></article>
-
-  <p class="back" style="margin-top:24px"><a href="index.html">← Back to the journal</a></p>
 </main>
 
-<footer class="site-foot"><div class="wrap">CADRE · est. 2026</div></footer>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">CADRE</div>
+        <p>An independent journal on auteur and festival cinema. The festival circuit, world cinema, and the craft of direction — since 2026.</p>
+      </div>
+      <div>
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="festivals.html">Festivals</a></li>
+          <li><a href="archive.html">Archive</a></li>
+          <li><a href="standards.html">Editorial standards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact &amp; imprint</a></li>
+          <li><a href="rss.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 CADRE — independent cinema journal</span>
+      <span>editor@cadre-journal.example · Published bi-weekly</span>
+    </div>
+  </div>
+</footer>
+
 </body>
 </html>

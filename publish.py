@@ -94,6 +94,72 @@ def md_body_to_html(body):
     return "\n".join(out)
 
 
+# maps the rubric to a cover-art palette class
+COVER_MAP = {
+    "festival circuit": "festival",
+    "festivals": "festival",
+    "world cinema": "world",
+    "craft": "craft",
+    "auteurs": "auteurs",
+    "dispatch": "dispatch",
+}
+
+
+def cover_class(rubric):
+    return COVER_MAP.get(rubric.strip().lower(), "default")
+
+
+# shared header (relative prefix differs for article pages vs root)
+def header(prefix=""):
+    return f"""<header class="site-head">
+  <div class="wrap">
+    <h1 class="site-title"><a href="{prefix}index.html">CADRE</a></h1>
+    <div class="site-tagline">Independent cinema journal · festivals · auteurs · world cinema</div>
+    <nav class="nav">
+      <a href="{prefix}index.html">Journal</a>
+      <a href="{prefix}festivals.html">Festivals</a>
+      <a href="{prefix}archive.html">Archive</a>
+      <a href="{prefix}standards.html">Standards</a>
+      <a href="{prefix}about.html">About</a>
+      <a href="{prefix}contact.html">Contact</a>
+    </nav>
+  </div>
+</header>"""
+
+
+def footer(prefix=""):
+    return f"""<footer class="site-foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">CADRE</div>
+        <p>An independent journal on auteur and festival cinema. The festival circuit, world cinema, and the craft of direction — since 2026.</p>
+      </div>
+      <div>
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="{prefix}festivals.html">Festivals</a></li>
+          <li><a href="{prefix}archive.html">Archive</a></li>
+          <li><a href="{prefix}standards.html">Editorial standards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="{prefix}about.html">About</a></li>
+          <li><a href="{prefix}contact.html">Contact &amp; imprint</a></li>
+          <li><a href="{prefix}rss.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 CADRE — independent cinema journal</span>
+      <span>editor@cadre-journal.example · Published bi-weekly</span>
+    </div>
+  </div>
+</footer>"""
+
+
 ARTICLE_TMPL = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -102,24 +168,36 @@ ARTICLE_TMPL = """<!DOCTYPE html>
 <title>{title} — CADRE</title>
 <meta name="description" content="{description}">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-<header class="site-head"><div class="wrap">
-  <h1 class="site-title"><a href="../index.html">CADRE</a></h1>
-  <div class="site-tagline">Independent cinema journal</div>
-  <nav class="nav"><a href="../index.html">Journal</a><a href="../archive.html">Archive</a><a href="../about.html">About</a></nav>
-</div></header>
 
-<main class="wrap article">
-  <div class="meta">{rubric} · {date_long}</div>
-  <h1>{title}</h1>
-  <p class="lede">{lede}</p>
+{header}
+
+<main class="article">
+  <div class="article-hero cover cover--{cover}">
+    <span class="strip top"></span><span class="strip bot"></span>
+    <span class="cover__cat">{rubric}</span>
+    <span class="cover__mark">C</span>
+    <div class="inner">
+      <div class="meta">{rubric} · {date_long}</div>
+      <h1>{title}</h1>
+    </div>
+  </div>
+
+  <div class="article-body">
+    <p class="lede">{lede}</p>
 {body}
-  <div class="byline">By the editors of CADRE · {rubric}</div>
-  <p class="back"><a href="../index.html">← All pieces</a></p>
+    <div class="byline">By the editors of CADRE · {rubric}</div>
+    <p class="back"><a href="../index.html">← All pieces</a></p>
+  </div>
 </main>
-<footer class="site-foot"><div class="wrap">CADRE · est. 2026</div></footer>
+
+{footer}
+
 </body>
 </html>
 """
@@ -136,7 +214,7 @@ def insert_between(path, start, end, new_block, prepend=True):
 
 
 def trim_feed(inner, maxn):
-    cards = re.split(r"(?=  <article class=\"post-card\">)", inner)
+    cards = re.split(r"(?=    <article class=\"card\">)", inner)
     cards = [c for c in cards if c.strip()]
     if len(cards) > maxn:
         kept = cards[:maxn]
@@ -169,20 +247,29 @@ def publish_one(draft_path):
     date_abbr = f"{d.day:02d} {MONTHS_ABBR[d.month]} {d.year}"
     rss_date = f"{RSS_DAY[d.weekday()]}, {d.day:02d} {MONTHS_ABBR[d.month]} {d.year} 09:00:00 +0000"
 
+    cov = cover_class(rubric)
+
     # 1) article page
     article_html = ARTICLE_TMPL.format(
         title=html.escape(title), description=html.escape(description),
-        rubric=html.escape(rubric), date_long=date_long,
-        lede=html.escape(lede), body=md_body_to_html(body))
+        rubric=html.escape(rubric), date_long=date_long, cover=cov,
+        lede=html.escape(lede), body=md_body_to_html(body),
+        header=header("../"), footer=footer("../"))
     write(os.path.join(ARTICLES, fname), article_html)
 
     # 2) homepage feed (newest first, trimmed)
     card = (
-        f'  <article class="post-card">\n'
-        f'    <div class="meta">{html.escape(rubric)} · {date_long}</div>\n'
-        f'    <h2><a href="articles/{fname}">{html.escape(title)}</a></h2>\n'
-        f'    <p>{html.escape(lede)}</p>\n'
-        f'  </article>\n')
+        f'    <article class="card">\n'
+        f'      <a class="card__cover cover cover--{cov}" href="articles/{fname}" aria-label="Read">\n'
+        f'        <span class="strip top"></span><span class="strip bot"></span>\n'
+        f'        <span class="cover__cat">{html.escape(rubric)}</span><span class="cover__mark">C</span>\n'
+        f'      </a>\n'
+        f'      <div class="card__body">\n'
+        f'        <div class="meta">{html.escape(rubric)} · {date_long}</div>\n'
+        f'        <h2><a href="articles/{fname}">{html.escape(title)}</a></h2>\n'
+        f'        <p>{html.escape(lede)}</p>\n'
+        f'      </div>\n'
+        f'    </article>\n')
     idx = os.path.join(ROOT, "index.html")
     content, inner = insert_between(idx, "<!-- FEED:START -->", "<!-- FEED:END -->", "\n" + card)
     s = content.index("<!-- FEED:START -->") + len("<!-- FEED:START -->")
@@ -191,9 +278,10 @@ def publish_one(draft_path):
     write(idx, content)
 
     # 3) archive row
-    arch_row = (f'  <article class="post-card"><div class="meta">{date_abbr} · '
-                f'{html.escape(rubric)}</div><h2><a href="articles/{fname}">'
-                f'{html.escape(title)}</a></h2></article>\n')
+    day_label = f"{d.day:02d} {MONTHS_ABBR[d.month]}"
+    arch_row = (f'  <div class="list-row"><span class="d">{day_label}</span>'
+                f'<h2><a href="articles/{fname}">{html.escape(title)}</a>'
+                f'<span class="r">{html.escape(rubric)}</span></h2></div>\n')
     arch = os.path.join(ROOT, "archive.html")
     content, _ = insert_between(arch, "<!-- ARCHIVE:START -->", "<!-- ARCHIVE:END -->", "\n" + arch_row)
     write(arch, content)

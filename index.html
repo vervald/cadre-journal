@@ -10,6 +10,9 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="CADRE" href="rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -30,54 +33,136 @@
 </header>
 
 <main class="wrap feed">
-  <div class="kicker">Latest dispatches</div>
 
+  <!-- LEAD STORY -->
+  <section class="lead">
+    <div class="lead__text">
+      <div class="eyebrow">Essay · Festival circuit</div>
+      <h2><a href="articles/why-festivals-matter.html">Why festivals still matter in the streaming age</a></h2>
+      <p>Streaming ate the theatrical window, but it never touched the gatekeeping. Why Cannes, Venice and Berlin still decide what cinema we'll be watching a year from now — including the films that end up on a platform.</p>
+      <a class="readmore" href="articles/why-festivals-matter.html">Read the essay →</a>
+    </div>
+    <a class="lead__cover cover cover--festival" href="articles/why-festivals-matter.html" aria-label="Read the essay">
+      <span class="strip top"></span><span class="strip bot"></span>
+      <span class="cover__cat">Festival circuit</span>
+      <span class="cover__mark">C</span>
+    </a>
+  </section>
+
+  <!-- LATEST GRID -->
+  <div class="section-head">
+    <h3>Latest dispatches</h3>
+    <a class="more" href="archive.html">Full archive →</a>
+  </div>
+
+  <div class="grid">
   <!-- FEED:START -->
-  <article class="post-card">
-    <div class="meta">Essay · Festival circuit · 28 June 2026</div>
-    <h2><a href="articles/why-festivals-matter.html">Why festivals still matter in the streaming age</a></h2>
-    <p>Streaming ate the theatrical window, but it never touched the gatekeeping. Why Cannes, Venice and Berlin still decide what cinema we'll be watching a year from now.</p>
-  </article>
 
-  <article class="post-card">
-    <div class="meta">Review · World cinema · 22 June 2026</div>
-    <h2><a href="articles/cannes-2026-recap.html">Cannes 2026: what's left after the credits</a></h2>
-    <p>Not a recap of the winners' list, but an attempt to read where auteur cinema is heading — and why this year's Palme d'Or argues with itself.</p>
-  </article>
+    <article class="card">
+      <a class="card__cover cover cover--world" href="articles/cannes-2026-recap.html" aria-label="Read">
+        <span class="strip top"></span><span class="strip bot"></span>
+        <span class="cover__cat">World cinema</span><span class="cover__mark">C</span>
+      </a>
+      <div class="card__body">
+        <div class="meta">Review · 22 June 2026</div>
+        <h2><a href="articles/cannes-2026-recap.html">Cannes 2026: what's left after the credits</a></h2>
+        <p>Not a recap of the winners — a reading of where auteur cinema is heading, and why the Palme d'Or argues with itself.</p>
+      </div>
+    </article>
 
-  <article class="post-card">
-    <div class="meta">Craft · Direction · 15 June 2026</div>
-    <h2><a href="articles/long-take-language.html">The language of the long take: why directors fear the cut again</a></h2>
-    <p>From the major auteurs to first-time filmmakers, the unbroken shot has turned into a manifesto. When it works, and when it's a pose.</p>
-  </article>
+    <article class="card">
+      <a class="card__cover cover cover--craft" href="articles/long-take-language.html" aria-label="Read">
+        <span class="strip top"></span><span class="strip bot"></span>
+        <span class="cover__cat">Craft</span><span class="cover__mark">C</span>
+      </a>
+      <div class="card__body">
+        <div class="meta">Direction · 15 June 2026</div>
+        <h2><a href="articles/long-take-language.html">The language of the long take</a></h2>
+        <p>The unbroken shot has turned into a manifesto. When it works, and when it's a pose.</p>
+      </div>
+    </article>
 
-  <article class="post-card">
-    <div class="meta">Guide · Festival circuit · 8 June 2026</div>
-    <h2><a href="articles/how-to-read-festival-program.html">How to read a festival program: competition, sidebars and the rest</a></h2>
-    <p>A map of the sections of a major festival — and why the most interesting work usually runs outside the main competition.</p>
-  </article>
+    <article class="card">
+      <a class="card__cover cover cover--festival" href="articles/how-to-read-festival-program.html" aria-label="Read">
+        <span class="strip top"></span><span class="strip bot"></span>
+        <span class="cover__cat">Festival circuit</span><span class="cover__mark">C</span>
+      </a>
+      <div class="card__body">
+        <div class="meta">Guide · 8 June 2026</div>
+        <h2><a href="articles/how-to-read-festival-program.html">How to read a festival program</a></h2>
+        <p>A map of the sections of a major festival — and why the best work runs outside the main competition.</p>
+      </div>
+    </article>
 
-  <article class="post-card">
-    <div class="meta">World cinema · Dispatch · 1 June 2026</div>
-    <h2><a href="articles/new-wave-asian-cinema.html">The new wave of Asian auteur cinema: who to watch</a></h2>
-    <p>Where the pulse of world cinema beats today — and why the festival map keeps shifting east.</p>
-  </article>
+    <article class="card">
+      <a class="card__cover cover cover--world" href="articles/new-wave-asian-cinema.html" aria-label="Read">
+        <span class="strip top"></span><span class="strip bot"></span>
+        <span class="cover__cat">World cinema</span><span class="cover__mark">C</span>
+      </a>
+      <div class="card__body">
+        <div class="meta">Dispatch · 1 June 2026</div>
+        <h2><a href="articles/new-wave-asian-cinema.html">The new wave of Asian auteur cinema</a></h2>
+        <p>Where the pulse of world cinema beats today — and why the festival map keeps shifting east.</p>
+      </div>
+    </article>
 
-  <article class="post-card">
-    <div class="meta">Craft · Cinematography · 25 May 2026</div>
-    <h2><a href="articles/light-as-drama.html">Light as drama: what the cinematography is telling you</a></h2>
-    <p>Light on screen isn't "pretty." It's a statement. How the camera thinks for the viewer before a word is spoken.</p>
-  </article>
+    <article class="card">
+      <a class="card__cover cover cover--craft" href="articles/light-as-drama.html" aria-label="Read">
+        <span class="strip top"></span><span class="strip bot"></span>
+        <span class="cover__cat">Craft</span><span class="cover__mark">C</span>
+      </a>
+      <div class="card__body">
+        <div class="meta">Cinematography · 25 May 2026</div>
+        <h2><a href="articles/light-as-drama.html">Light as drama</a></h2>
+        <p>Light on screen isn't "pretty." It's a statement — and it thinks for the viewer before a word is spoken.</p>
+      </div>
+    </article>
+
+    <article class="card">
+      <a class="card__cover cover cover--festival" href="festivals.html" aria-label="Festival coverage">
+        <span class="strip top"></span><span class="strip bot"></span>
+        <span class="cover__cat">Festivals</span><span class="cover__mark">C</span>
+      </a>
+      <div class="card__body">
+        <div class="meta">Section · ongoing</div>
+        <h2><a href="festivals.html">Festival coverage: Cannes, Venice, Berlin</a></h2>
+        <p>Our core beat. Selection reads, dispatches and closing essays from the circuit.</p>
+      </div>
+    </article>
+
   <!-- FEED:END -->
+  </div>
 
-  <p style="margin-top:34px"><a class="back" href="archive.html">Browse the full archive →</a></p>
 </main>
 
 <footer class="site-foot">
   <div class="wrap">
-    CADRE · independent cinema journal · est. 2026<br>
-    Bi-weekly · Festival circuit, world &amp; auteur cinema<br>
-    editor@cadre-journal.example · <a href="rss.xml">RSS</a>
+    <div class="cols">
+      <div>
+        <div class="brand">CADRE</div>
+        <p>An independent journal on auteur and festival cinema. The festival circuit, world cinema, and the craft of direction — since 2026.</p>
+      </div>
+      <div>
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="festivals.html">Festivals</a></li>
+          <li><a href="archive.html">Archive</a></li>
+          <li><a href="standards.html">Editorial standards</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact &amp; imprint</a></li>
+          <li><a href="rss.xml">RSS</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 CADRE — independent cinema journal</span>
+      <span>editor@cadre-journal.example · Published bi-weekly</span>
+    </div>
   </div>
 </footer>
 
